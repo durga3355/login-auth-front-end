@@ -1,0 +1,145 @@
+
+/* ===== RESET ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ===== BODY ===== */
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0b1020, #17152f, #241943);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 15px;
+    color: #f4f0ff;
+}
+
+/* ===== REGISTER CARD ===== */
+.container {
+    width: 100%;
+    max-width: 460px;
+    background: #1c1b32;
+    padding: 40px;
+    border: 1px solid #393253;
+    border-radius: 22px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+}
+
+/* ===== HEADING ===== */
+h2 {
+    text-align: center;
+    color: #e5d8ff;
+    font-size: 30px;
+    margin-bottom: 30px;
+}
+
+/* ===== FORM ===== */
+form {
+    width: 100%;
+}
+
+input,
+select {
+    width: 100%;
+    height: 52px;
+    padding: 0 15px;
+    margin-bottom: 20px;
+    background: #292740;
+    border: 1px solid #45405f;
+    border-radius: 10px;
+    color: #ffffff;
+    font-size: 15px;
+    outline: none;
+    transition: 0.3s;
+}
+
+/* ===== PLACEHOLDER ===== */
+input::placeholder {
+    color: #89849e;
+}
+
+/* ===== INPUT FOCUS ===== */
+input:focus,
+select:focus {
+    border-color: #9b7bea;
+    box-shadow: 0 0 0 3px rgba(155, 123, 234, 0.15);
+}
+
+/* ===== SELECT OPTIONS ===== */
+select {
+    cursor: pointer;
+}
+
+select option {
+    background: #292740;
+    color: white;
+}
+
+/* ===== REGISTER BUTTON ===== */
+button {
+    width: 100%;
+    height: 54px;
+    background: linear-gradient(135deg, #9270e5, #7046b6);
+    color: white;
+    border: none;
+    border-radius: 11px;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: linear-gradient(135deg, #a184ed, #8259ce);
+    transform: translateY(-2px);
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ===== MESSAGE ===== */
+#message {
+    text-align: center;
+    font-size: 14px;
+    margin-top: 18px;
+    color: #c5b5ef;
+    line-height: 1.5;
+}
+
+/* ===== LOGIN LINK ===== */
+.login {
+    text-align: center;
+    color: #aaa6c0;
+    font-size: 14px;
+    margin-top: 25px;
+}
+
+.login a {
+    color: #b69aff;
+    text-decoration: none;
+    font-weight: 600;
+    margin-left: 5px;
+}
+
+.login a:hover {
+    color: #d5c3ff;
+    text-decoration: underline;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 480px) {
+    .container {
+        padding: 30px 22px;
+    }
+
+    h2 {
+        font-size: 26px;
+    }
+}

@@ -1,0 +1,286 @@
+
+/* ===== RESET ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ===== BODY ===== */
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0b1020, #17152f, #241943);
+    color: #f4f0ff;
+    padding: 30px;
+}
+
+/* ===== MAIN CONTAINER ===== */
+.container {
+    width: 100%;
+    max-width: 1250px;
+    margin: auto;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #1c1b32;
+    padding: 20px 28px;
+    border: 1px solid #393253;
+    border-radius: 15px;
+    margin-bottom: 35px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+}
+
+.navbar h2 {
+    color: #e5d8ff;
+    font-size: 24px;
+}
+
+/* ===== LOGOUT BUTTON ===== */
+.logout-btn {
+    background: #392b55;
+    color: #e5d8ff;
+    border: 1px solid #69508f;
+    padding: 11px 24px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.logout-btn:hover {
+    background: #7046b6;
+    color: white;
+}
+
+/* ===== WELCOME SECTION ===== */
+.welcome {
+    margin-bottom: 30px;
+}
+
+.welcome h1 {
+    color: #e5d8ff;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.welcome p {
+    color: #aaa6c0;
+    font-size: 15px;
+}
+
+/* ===== DASHBOARD CARDS ===== */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+    align-items: stretch;
+}
+
+/* ===== INDIVIDUAL CARD ===== */
+.card {
+    background: #1c1b32;
+    border: 1px solid #393253;
+    border-radius: 18px;
+    padding: 30px;
+    min-width: 0;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.25);
+    transition: 0.3s;
+}
+
+.card:hover {
+    border-color: #7655aa;
+    transform: translateY(-3px);
+}
+
+.card h2 {
+    color: #d9caff;
+    font-size: 21px;
+    margin-bottom: 25px;
+}
+
+/* ===== PROFILE ICON ===== */
+.profile-icon {
+    width: 85px;
+    height: 85px;
+    background: linear-gradient(135deg, #9270e5, #7046b6);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 42px;
+    margin: 0 auto 25px;
+}
+
+/* ===== PROFILE INFORMATION ===== */
+.profile-info {
+    background: #292740;
+    border: 1px solid #45405f;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.profile-info p {
+    color: #d5d0e5;
+    font-size: 15px;
+    padding: 12px 0;
+    border-bottom: 1px solid #403b59;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.profile-info p:last-child {
+    border-bottom: none;
+}
+
+.profile-info strong {
+    color: #b69aff;
+    margin-right: 5px;
+}
+
+/* ===== UPLOAD BOX ===== */
+.upload-box {
+    background: #292740;
+    border: 1px dashed #8065b4;
+    border-radius: 13px;
+    padding: 25px 20px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.upload-box p {
+    color: #d9caff;
+    font-size: 15px;
+    margin-bottom: 18px;
+}
+
+.upload-box input[type="file"] {
+    width: 100%;
+    max-width: 100%;
+    color: #c5bddc;
+    font-size: 13px;
+}
+
+/* ===== GENERAL BUTTON ===== */
+.btn {
+    background: linear-gradient(135deg, #9270e5, #7046b6);
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: linear-gradient(135deg, #a184ed, #8259ce);
+    transform: translateY(-2px);
+}
+
+/* ===== VIEW FILES BUTTON ===== */
+.view-btn {
+    width: 100%;
+    margin-top: 5px;
+}
+
+/* ===== MESSAGE ===== */
+#message {
+    color: #c5b5ef;
+    font-size: 14px;
+    margin: 15px 0;
+    text-align: center;
+}
+
+/* ===== FILE LIST ===== */
+#fileList {
+    list-style: none;
+    margin-top: 20px;
+    width: 100%;
+}
+
+#fileList li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    background: #292740;
+    border: 1px solid #45405f;
+    padding: 13px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+}
+
+.file-name {
+    color: #e0d8f5;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+    min-width: 0;
+    flex: 1;
+}
+
+/* ===== DOWNLOAD BUTTON ===== */
+.download-btn {
+    flex-shrink: 0;
+    background: #49376b;
+    color: #e5d8ff;
+    border: 1px solid #7655aa;
+    padding: 9px 14px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.download-btn:hover {
+    background: #805ad5;
+    color: white;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 850px) {
+    body {
+        padding: 20px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 12px;
+    }
+
+    .navbar {
+        padding: 16px;
+    }
+
+    .navbar h2 {
+        font-size: 19px;
+    }
+
+    .welcome h1 {
+        font-size: 25px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .card h2 {
+        font-size: 18px;
+    }
+
+    #fileList li {
+        flex-wrap: wrap;
+    }
+}

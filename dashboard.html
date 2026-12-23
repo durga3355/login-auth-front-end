@@ -1,0 +1,297 @@
+<html>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Dashboard</title>
+
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Navbar -->
+
+        <div class="navbar">
+
+            <h2>My Dashboard</h2>
+
+            <button class="logout-btn" onclick="logout()">
+                Logout
+            </button>
+
+        </div>
+
+
+        <!-- Welcome Section -->
+
+        <div class="welcome">
+
+            <h1>Welcome Back!</h1>
+
+            <p>Manage your profile and files in one place.</p>
+
+        </div>
+
+
+        <!-- Dashboard Cards -->
+
+        <div class="cards">
+
+            <!-- Profile Management -->
+
+            <div class="card">
+
+                <h2>👤 Profile Management</h2>
+
+                <div class="profile-icon">
+                    👤
+                </div>
+
+                <div class="profile-info" id="profile">
+
+                    <p>Loading profile...</p>
+
+                </div>
+
+            </div>
+
+
+            <!-- File Management -->
+
+            <div class="card">
+
+                <h2>📁 File Management</h2>
+
+                <div class="upload-box">
+
+                    <p>Select a file to upload</p>
+
+                    <input type="file" id="file">
+
+                    <br><br>
+
+                    <button class="btn" onclick="uploadFile()">
+                        Upload File
+                    </button>
+
+                </div>
+
+                <p id="message"></p>
+
+                <button class="btn view-btn" onclick="getFiles()">
+                    View Files
+                </button>
+
+                <ul id="fileList"></ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    
+<script>
+    const token = localStorage.getItem('token');
+
+    // Check Login
+    if (!token) {
+        window.location.href = '/login.html';
+    }
+
+    // Escape HTML
+    function escapeHTML(value) {
+        const div = document.createElement('div');
+        div.textContent = value ?? '';
+        return div.innerHTML;
+    }
+
+    // Get Profile
+    async function getProfile() {
+        try {
+            const response = await fetch('/profile', {
+                headers: {
+                    'Authorization': 'Bearer ' + token
+                }
+            });
+
+            const data = await response.json();
+
+            if (response.status === 401 || response.status === 403) {
+                localStorage.removeItem('token');
+                window.location.href = '/login.html';
+                return;
+            }
+
+            if (response.ok) {
+                document.getElementById('profile').innerHTML = `
+                    <p><strong>Name:</strong> ${escapeHTML(data.user.name)}</p>
+                    <p><strong>Email:</strong> ${escapeHTML(data.user.email)}</p>
+                    <p><strong>Role:</strong> ${escapeHTML(data.user.role)}</p>
+                `;
+
+                document.querySelector('.welcome h1').innerText =
+                    'Welcome Back, ' + data.user.name + '!';
+
+            } else {
+                document.getElementById('profile').innerText =
+                    data.message || 'Unable to load profile';
+            }
+
+        } catch (error) {
+            document.getElementById('profile').innerText =
+                'Unable to load profile';
+        }
+    }
+
+    // Upload File
+    async function uploadFile() {
+        const file = document.getElementById('file').files[0];
+        const message = document.getElementById('message');
+
+        if (!file) {
+            message.style.color = 'red';
+            message.innerText = 'Please select a file';
+            return;
+        }
+
+        const formData = new FormData();
+        formData.append('file', file);
+
+        try {
+            const response = await fetch('/upload', {
+                method: 'POST',
+                headers: {
+                    'Authorization': 'Bearer ' + token
+                },
+                body: formData
+            });
+
+            const data = await response.json();
+
+            message.style.color = response.ok ? 'green' : 'red';
+            message.innerText = data.message;
+
+            if (response.ok) {
+                document.getElementById('file').value = '';
+                getFiles();
+            }
+
+        } catch (error) {
+            message.style.color = 'red';
+            message.innerText = 'Upload failed';
+        }
+    }
+
+    // View Files
+    async function getFiles() {
+        const list = document.getElementById('fileList');
+
+        try {
+            const response = await fetch('/files', {
+                headers: {
+                    'Authorization': 'Bearer ' + token
+                }
+            });
+
+            const data = await response.json();
+
+            if (response.status === 401 || response.status === 403) {
+                localStorage.removeItem('token');
+                window.location.href = '/login.html';
+                return;
+            }
+
+            list.innerHTML = '';
+
+            if (response.ok) {
+                if (!data.files || data.files.length === 0) {
+                    list.innerText = 'No files available';
+                    return;
+                }
+
+                data.files.forEach(file => {
+                    const li = document.createElement('li');
+
+                    const fileName = document.createElement('span');
+                    fileName.className = 'file-name';
+                    fileName.innerText = file;
+
+                    const downloadBtn = document.createElement('button');
+                    downloadBtn.className = 'download-btn';
+                    downloadBtn.innerText = 'Download';
+
+                    downloadBtn.onclick = () => downloadFile(file);
+
+                    li.appendChild(fileName);
+                    li.appendChild(downloadBtn);
+
+                    list.appendChild(li);
+                });
+
+            } else {
+                list.innerText = data.message || 'Unable to load files';
+            }
+
+        } catch (error) {
+            list.innerText = 'Unable to load files';
+        }
+    }
+
+    // Download File
+    async function downloadFile(filename) {
+        try {
+            const response = await fetch(
+                '/download/' + encodeURIComponent(filename),
+                {
+                    headers: {
+                        'Authorization': 'Bearer ' + token
+                    }
+                }
+            );
+
+            if (!response.ok) {
+                alert('Download failed');
+                return;
+            }
+
+            const blob = await response.blob();
+            const url = URL.createObjectURL(blob);
+
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = filename;
+
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+
+            URL.revokeObjectURL(url);
+
+        } catch (error) {
+            alert('Unable to download file');
+        }
+    }
+
+    // Logout
+    function logout() {
+        localStorage.removeItem('token');
+        window.location.href = '/login.html';
+    }
+
+    // Load Dashboard
+    getProfile();
+    getFiles();
+
+</script>
+
+</body>
+
+</html>
